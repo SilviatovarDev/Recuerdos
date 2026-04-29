@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Nuestra Historia</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    
+  </head>
+  <body>
+    <div id="pantalla-bloqueo">
+      <div id="acceso-inicial" style="text-align: center">
+        <h1
+          id="aviso"
+          style="
+            color: #ff4d4d;
+            font-family: &quot;Courier New&quot;, monospace;
+            font-size: 3rem;
+          "
+        >
+          ⚠️ AVISO DE SEGURIDAD ⚠️
+        </h1>
+        <p
+          id="text"
+          style="
+            color: white;
+            margin: 20px 0;
+            font-family:
+              &quot;Lucida Sans&quot;, &quot;Lucida Sans Regular&quot;,
+              &quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;,
+              Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            font-size: 1.9rem;
+          "
+        >
+          Acaba de acceder a una página llena de historia y recuerdos <br />
+      
+        <p
+          style="
+            color: #aaa;
+            font-size: 1.5rem;
+            font-family:
+              &quot;Lucida Sans&quot;, &quot;Lucida Sans Regular&quot;,
+              &quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;,
+              Geneva, Verdana, sans-serif;
+          "
+        >
+          ¿Estás preparado para el nivel de exposición?
+        </p>
+        <button
+          class="opcion-btn"
+          onclick="iniciarSistema()"
+          style="
+            margin-top: 20px;
+            padding: 10px 30px;
+            font-size: 1.4rem;
+            font-family:
+              &quot;Lucida Sans&quot;, &quot;Lucida Sans Regular&quot;,
+              &quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;,
+              Geneva, Verdana, sans-serif;
+          "
+        >
+          ESTOY PREPARADO
+        </button>
+      </div>
+
+      <div id="contenedor-preguntas" style="display: none">
+        <div class="pregunta-box">
+          <h2 id="txt-pregunta" style="font-size: 2.6rem"></h2>
+          <div id="opciones-contenedor"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-cronometro">
+      <h1>NUESTRO FUTURO LLEGA EN...</h1>
+      <div id="timer" class="reloj-digital">00d 00h 00m 00s</div>
+      <h1>¡ADELANTE! ❤</h1>
+      <button
+        class="opcion-btn"
+        onclick="
+          document.getElementById('overlay-cronometro').style.display = 'none'
+        "
+        style="width: auto; padding: 10px 40px"
+      >
+        VOLVER
+      </button>
+    </div>
+    <button id="btn-volver" onclick="cerrarAlbum()">✖ VOLVER</button>
+
+    <audio id="reproductor-musica" src=""></audio>
+
+    <div id="vista-estanteria">
+      <h1
+        style="
+          color: var(--oro);
+          margin-bottom: 250px;
+          font-family: &quot;Dancing Script&quot;;
+          font-size: 4rem;
+        "
+      >
+        Creando nuestra historia..
+      </h1>
+      <div class="balda">
+        
+        <div class="contenedor-libros">
+  <div class="decorativo"></div>
+  <div class="lomo cian" onclick="abrirAlbum('paisajes')">PAISAJES</div>
+  <div class="lomo rojo" onclick="abrirAlbum('verano')">SUMMER VIBES</div>
+  <div class="decorativo"></div>
+  <div class="lomo azul" onclick="abrirAlbum('arquitectura')">ARQUITECTURA</div>
+  <div class="decorativo"></div>
+  <div class="lomo dorado" onclick="abrirAlbum('personas')">RETRATOS</div>
+   <div class="decorativo"></div>
+          <div
+            class="lomo"
+            style="
+              background: linear-gradient(to bottom, #5cb4ee, #0a435b);
+              color: #fff;
+              height: 210px;
+              position: relative;
+            "
+            onclick="verCronometro()"
+          >
+            <span class="cartelito">Continuará...</span>
+            NUESTRO FUTURO...
+          </div>
+
+  </div>
+      </div>
+    </div>
+
+    <div id="vista-album">
+      <div class="envoltura-libro">
+        <div class="contenedor-libro-abierto" id="libro-actual"></div>
+      </div>
+    </div>
+  </body>
+  <script src="functions.js"></script>
+</html>
